@@ -66,10 +66,10 @@
 - [x] Add smoke tests for core command flows.
 
 ## Phase 10: Distribution
-- [ ] Add GoReleaser config (multi-OS/arch binaries + checksums).
-- [ ] Add GitHub Actions release workflow.
-- [ ] Add Homebrew tap automation.
-- [ ] Add one-command installers:
+- [x] Add GoReleaser config (multi-OS/arch binaries + checksums).
+- [x] Add GitHub Actions release workflow.
+- [x] Add Homebrew tap automation.
+- [x] Add one-command installers:
   - `install.sh`
   - `install.ps1`
 
