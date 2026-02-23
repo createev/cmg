@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 
-$Repo = if ($env:REPO) { $env:REPO } else { 'YOUR_ORG/codemagic' }
+$Repo = if ($env:REPO) { $env:REPO } else { 'createev/codemagic' }
 $InstallDir = if ($env:INSTALL_DIR) { $env:INSTALL_DIR } else { Join-Path $HOME '.local/bin' }
 
 $os = 'windows'

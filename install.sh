@@ -1,7 +1,7 @@
 #!/usr/bin/env sh
 set -eu
 
-REPO="${REPO:-YOUR_ORG/codemagic}"
+REPO="${REPO:-createev/codemagic}"
 INSTALL_DIR="${INSTALL_DIR:-$HOME/.local/bin}"
 
 uname_s="$(uname -s)"

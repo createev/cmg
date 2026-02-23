@@ -59,14 +59,14 @@ brews:
       - codemagic
       - cmg
     repository:
-      owner: YOUR_ORG
+      owner: createev
       name: homebrew-tap
       branch: main
       token: "{{ .Env.HOMEBREW_TAP_TOKEN }}"
     commit_author:
       name: codemagic-bot
       email: bot@users.noreply.github.com
-    homepage: https://github.com/YOUR_ORG/codemagic
+    homepage: https://github.com/createev/codemagic
     description: Codemagic monitoring CLI for apps, builds, statuses, and logs
     install: |
       bin.install "codemagic"
