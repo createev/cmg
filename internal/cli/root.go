@@ -19,6 +19,7 @@ type RootOptions struct {
 	APIURL  string
 	Verbose bool
 	NoColor bool
+	Token   string
 }
 
 func NewRootCmd() *cobra.Command {
@@ -40,6 +41,10 @@ func NewRootCmd() *cobra.Command {
 	cmd.PersistentFlags().StringVar(&opts.APIURL, "api-url", "https://codemagic.io", "Codemagic API base URL")
 	cmd.PersistentFlags().BoolVar(&opts.Verbose, "verbose", false, "Enable verbose output")
 	cmd.PersistentFlags().BoolVar(&opts.NoColor, "no-color", false, "Disable colorized output")
+	cmd.PersistentFlags().StringVar(&opts.Token, "token", "", "Codemagic API token override")
+	_ = cmd.PersistentFlags().MarkHidden("token")
+
+	cmd.AddCommand(NewAuthCmd(opts))
 
 	cmd.SilenceUsage = true
 	cmd.SilenceErrors = true

@@ -21,11 +21,11 @@
   - `--no-color`
 
 ## Phase 3: Config and Auth Foundation
-- [ ] Implement profile-based config loading.
-- [ ] Implement token priority: flag > env > config.
-- [ ] Implement `auth login`.
-- [ ] Implement `auth status`.
-- [ ] Implement `auth logout`.
+- [x] Implement profile-based config loading.
+- [x] Implement token priority: flag > env > config.
+- [x] Implement `auth login`.
+- [x] Implement `auth status`.
+- [x] Implement `auth logout`.
 
 ## Phase 4: API Client Core
 - [ ] Build HTTP client with auth headers.
