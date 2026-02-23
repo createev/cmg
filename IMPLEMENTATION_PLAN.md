@@ -35,11 +35,11 @@
 - [x] Implement pagination helper.
 
 ## Phase 5: Apps Commands
-- [ ] Implement `apps list`.
-- [ ] Implement `apps get`.
-- [ ] Add table output.
-- [ ] Add `--json` output.
-- [ ] Add integration tests with mocked HTTP server.
+- [x] Implement `apps list`.
+- [x] Implement `apps get`.
+- [x] Add table output.
+- [x] Add `--json` output.
+- [x] Add integration tests with mocked HTTP server.
 
 ## Phase 6: Builds Commands
 - [ ] Implement `builds list`.

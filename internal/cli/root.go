@@ -45,6 +45,7 @@ func NewRootCmd() *cobra.Command {
 	_ = cmd.PersistentFlags().MarkHidden("token")
 
 	cmd.AddCommand(NewAuthCmd(opts))
+	cmd.AddCommand(NewAppsCmd(opts))
 
 	cmd.SilenceUsage = true
 	cmd.SilenceErrors = true
