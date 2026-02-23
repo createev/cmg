@@ -54,10 +54,10 @@
 - [x] Return deterministic CI exit codes.
 
 ## Phase 8: Logs Commands
-- [ ] Implement `logs url` first.
-- [ ] Implement `logs` plain output.
-- [ ] Implement `logs --follow` via best available API source.
-- [ ] Add `--output` file support.
+- [x] Implement `logs url` first.
+- [x] Implement `logs` plain output.
+- [x] Implement `logs --follow` via best available API source.
+- [x] Add `--output` file support.
 
 ## Phase 9: UX and Hardening
 - [ ] Standardize error messages and non-zero exits.
