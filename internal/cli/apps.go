@@ -30,6 +30,8 @@ func newAppsListCmd(opts *RootOptions) *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "list",
 		Short: "List applications",
+		Example: "  codemagic apps list\n" +
+			"  codemagic apps list --team <team_id> --limit 100 --json",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			client, err := newClient(opts)
 			if err != nil {
@@ -68,6 +70,8 @@ func newAppsGetCmd(opts *RootOptions) *cobra.Command {
 		Use:   "get <app_id>",
 		Short: "Get a single application by ID",
 		Args:  cobra.ExactArgs(1),
+		Example: "  codemagic apps get <app_id>\n" +
+			"  codemagic apps get <app_id> --team <team_id> --json",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			client, err := newClient(opts)
 			if err != nil {

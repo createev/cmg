@@ -23,6 +23,8 @@ func NewLogsCmd(opts *RootOptions) *cobra.Command {
 		Use:   "logs <build_id>",
 		Short: "Fetch build logs",
 		Args:  cobra.ExactArgs(1),
+		Example: "  codemagic logs <build_id> --team <team_id>\n" +
+			"  codemagic logs <build_id> --team <team_id> --follow --output build.log",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			client, err := newClient(opts)
 			if err != nil {
@@ -92,6 +94,7 @@ func newLogsURLCmd(opts *RootOptions) *cobra.Command {
 		Use:   "url <build_id>",
 		Short: "Get build log URL",
 		Args:  cobra.ExactArgs(1),
+		Example: "  codemagic logs url <build_id> --team <team_id>",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			client, err := newClient(opts)
 			if err != nil {

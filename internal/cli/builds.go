@@ -36,6 +36,8 @@ func newBuildsListCmd(opts *RootOptions) *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "list",
 		Short: "List builds",
+		Example: "  codemagic builds list --team <team_id>\n" +
+			"  codemagic builds list --team <team_id> --app <app_id> --status building --limit 20",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			client, err := newClient(opts)
 			if err != nil {
@@ -78,6 +80,8 @@ func newBuildsGetCmd(opts *RootOptions) *cobra.Command {
 		Use:   "get <build_id>",
 		Short: "Get a single build by ID",
 		Args:  cobra.ExactArgs(1),
+		Example: "  codemagic builds get <build_id> --team <team_id>\n" +
+			"  codemagic builds get <build_id> --team <team_id> --json",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			client, err := newClient(opts)
 			if err != nil {
@@ -135,6 +139,8 @@ func newBuildsWatchCmd(opts *RootOptions) *cobra.Command {
 		Use:   "watch <build_id>",
 		Short: "Watch build status until terminal state",
 		Args:  cobra.ExactArgs(1),
+		Example: "  codemagic builds watch <build_id> --team <team_id>\n" +
+			"  codemagic builds watch <build_id> --team <team_id> --interval 3s --timeout 20m",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			client, err := newClient(opts)
 			if err != nil {

@@ -60,10 +60,10 @@
 - [x] Add `--output` file support.
 
 ## Phase 9: UX and Hardening
-- [ ] Standardize error messages and non-zero exits.
-- [ ] Improve help text and command examples.
-- [ ] Add command alias support (`cmg` as alias path/symlink).
-- [ ] Add smoke tests for core command flows.
+- [x] Standardize error messages and non-zero exits.
+- [x] Improve help text and command examples.
+- [x] Add command alias support (`cmg` as alias path/symlink).
+- [x] Add smoke tests for core command flows.
 
 ## Phase 10: Distribution
 - [ ] Add GoReleaser config (multi-OS/arch binaries + checksums).

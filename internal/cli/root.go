@@ -29,6 +29,10 @@ func NewRootCmd() *cobra.Command {
 		Use:   "codemagic",
 		Short: "Codemagic monitoring CLI",
 		Long:  "CLI for browsing Codemagic apps, builds, statuses, and logs.",
+		Example: "  codemagic auth login --token <token>\n" +
+			"  codemagic apps list --limit 20\n" +
+			"  codemagic builds list --team <team_id> --app <app_id>\n" +
+			"  codemagic logs url <build_id> --team <team_id>",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			return cmd.Help()
 		},
