@@ -28,11 +28,11 @@
 - [x] Implement `auth logout`.
 
 ## Phase 4: API Client Core
-- [ ] Build HTTP client with auth headers.
-- [ ] Add retries/backoff for transient errors.
-- [ ] Add sane default timeouts.
-- [ ] Add typed error mapping (`401`, `404`, `429`, `5xx`).
-- [ ] Implement pagination helper.
+- [x] Build HTTP client with auth headers.
+- [x] Add retries/backoff for transient errors.
+- [x] Add sane default timeouts.
+- [x] Add typed error mapping (`401`, `404`, `429`, `5xx`).
+- [x] Implement pagination helper.
 
 ## Phase 5: Apps Commands
 - [ ] Implement `apps list`.
