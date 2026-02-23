@@ -1,4 +1,4 @@
-project_name: codemagic
+project_name: cmg
 
 before:
   hooks:
@@ -54,7 +54,7 @@ changelog:
   sort: asc
 
 brews:
-  - name: codemagic
+  - name: cmg
     ids:
       - codemagic
       - cmg
@@ -66,8 +66,8 @@ brews:
     commit_author:
       name: codemagic-bot
       email: bot@users.noreply.github.com
-    homepage: https://github.com/createev/codemagic
-    description: Codemagic monitoring CLI for apps, builds, statuses, and logs
+    homepage: https://github.com/createev/cmg
+    description: CLI for Codemagic apps, builds, statuses, and logs
     install: |
       bin.install "codemagic"
       bin.install "cmg"

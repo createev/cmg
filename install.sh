@@ -1,7 +1,7 @@
 #!/usr/bin/env sh
 set -eu
 
-REPO="${REPO:-createev/codemagic}"
+REPO="${REPO:-createev/cmg}"
 INSTALL_DIR="${INSTALL_DIR:-$HOME/.local/bin}"
 
 uname_s="$(uname -s)"
@@ -30,7 +30,7 @@ if [ -z "${version:-}" ]; then
   exit 1
 fi
 
-archive="codemagic_${version#v}_${os}_${arch}.tar.gz"
+archive="cmg_${version#v}_${os}_${arch}.tar.gz"
 url="https://github.com/$REPO/releases/download/$version/$archive"
 
 mkdir -p "$INSTALL_DIR"

@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 
-$Repo = if ($env:REPO) { $env:REPO } else { 'createev/codemagic' }
+$Repo = if ($env:REPO) { $env:REPO } else { 'createev/cmg' }
 $InstallDir = if ($env:INSTALL_DIR) { $env:INSTALL_DIR } else { Join-Path $HOME '.local/bin' }
 
 $os = 'windows'
@@ -17,7 +17,7 @@ if (-not $version) {
   throw 'Failed to resolve release version'
 }
 
-$archive = "codemagic_$($version.TrimStart('v'))_${os}_${arch}.zip"
+$archive = "cmg_$($version.TrimStart('v'))_${os}_${arch}.zip"
 $url = "https://github.com/$Repo/releases/download/$version/$archive"
 
 New-Item -ItemType Directory -Force -Path $InstallDir | Out-Null
