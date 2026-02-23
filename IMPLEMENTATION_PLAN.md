@@ -42,10 +42,10 @@
 - [x] Add integration tests with mocked HTTP server.
 
 ## Phase 6: Builds Commands
-- [ ] Implement `builds list`.
-- [ ] Implement `builds get`.
-- [ ] Support filters (`--app`, `--status`, `--limit`).
-- [ ] Add consistent status mapping for human and machine output.
+- [x] Implement `builds list`.
+- [x] Implement `builds get`.
+- [x] Support filters (`--app`, `--status`, `--limit`).
+- [x] Add consistent status mapping for human and machine output.
 
 ## Phase 7: Build Watch
 - [ ] Implement `builds watch` polling loop.

@@ -46,6 +46,7 @@ func NewRootCmd() *cobra.Command {
 
 	cmd.AddCommand(NewAuthCmd(opts))
 	cmd.AddCommand(NewAppsCmd(opts))
+	cmd.AddCommand(NewBuildsCmd(opts))
 
 	cmd.SilenceUsage = true
 	cmd.SilenceErrors = true
