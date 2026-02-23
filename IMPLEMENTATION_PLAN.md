@@ -7,13 +7,13 @@
 - [x] Define terminal build statuses and error semantics.
 
 ## Phase 2: CLI Bootstrap (Go)
-- [ ] Initialize Go module and project layout:
+- [x] Initialize Go module and project layout:
   - `cmd/`
   - `internal/codemagic/`
   - `internal/config/`
   - `internal/output/`
-- [ ] Add Cobra root command.
-- [ ] Add global flags:
+- [x] Add Cobra root command.
+- [x] Add global flags:
   - `--json`
   - `--profile`
   - `--api-url`
