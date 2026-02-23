@@ -48,10 +48,10 @@
 - [x] Add consistent status mapping for human and machine output.
 
 ## Phase 7: Build Watch
-- [ ] Implement `builds watch` polling loop.
-- [ ] Exit on terminal states.
-- [ ] Add timeout behavior.
-- [ ] Return deterministic CI exit codes.
+- [x] Implement `builds watch` polling loop.
+- [x] Exit on terminal states.
+- [x] Add timeout behavior.
+- [x] Return deterministic CI exit codes.
 
 ## Phase 8: Logs Commands
 - [ ] Implement `logs url` first.

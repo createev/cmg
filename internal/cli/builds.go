@@ -1,10 +1,13 @@
 package cli
 
 import (
+	"context"
+	"errors"
 	"fmt"
 	"os"
 	"strconv"
 	"text/tabwriter"
+	"time"
 
 	"codemagic/internal/codemagic"
 	"codemagic/internal/output"
@@ -20,6 +23,7 @@ func NewBuildsCmd(opts *RootOptions) *cobra.Command {
 
 	buildsCmd.AddCommand(newBuildsListCmd(opts))
 	buildsCmd.AddCommand(newBuildsGetCmd(opts))
+	buildsCmd.AddCommand(newBuildsWatchCmd(opts))
 	return buildsCmd
 }
 
@@ -120,4 +124,79 @@ func printBuildsTable(builds []codemagic.Build) {
 		)
 	}
 	_ = w.Flush()
+}
+
+func newBuildsWatchCmd(opts *RootOptions) *cobra.Command {
+	var teamID string
+	var interval time.Duration
+	var timeout time.Duration
+
+	cmd := &cobra.Command{
+		Use:   "watch <build_id>",
+		Short: "Watch build status until terminal state",
+		Args:  cobra.ExactArgs(1),
+		RunE: func(cmd *cobra.Command, args []string) error {
+			client, err := newClient(opts)
+			if err != nil {
+				return err
+			}
+			if teamID == "" {
+				return fmt.Errorf("--team is required")
+			}
+			if interval <= 0 {
+				interval = 5 * time.Second
+			}
+			if timeout <= 0 {
+				timeout = 30 * time.Minute
+			}
+
+			ctx, cancel := context.WithTimeout(cmd.Context(), timeout)
+			defer cancel()
+
+			buildID := args[0]
+			var lastStatus string
+			ticker := time.NewTicker(interval)
+			defer ticker.Stop()
+
+			for {
+				build, getErr := client.GetBuild(ctx, teamID, buildID)
+				if getErr != nil {
+					if errors.Is(ctx.Err(), context.DeadlineExceeded) {
+						return WithExitCode(ExitTimeout, fmt.Errorf("watch timeout after %s", timeout))
+					}
+					return getErr
+				}
+
+				status := codemagic.NormalizeBuildStatus(build.Status)
+				if status != lastStatus {
+					if opts.JSON {
+						if err := output.WriteJSON(os.Stdout, build); err != nil {
+							return err
+						}
+					} else {
+						fmt.Printf("%s status=%s updated_at=%s\n", build.ID, status, build.CreatedAt)
+					}
+					lastStatus = status
+				}
+
+				if codemagic.IsTerminalBuildStatus(status) {
+					if status == "finished" {
+						return nil
+					}
+					return WithExitCode(ExitGeneric, fmt.Errorf("build %s completed with status %s", build.ID, status))
+				}
+
+				select {
+				case <-ctx.Done():
+					return WithExitCode(ExitTimeout, fmt.Errorf("watch timeout after %s", timeout))
+				case <-ticker.C:
+				}
+			}
+		},
+	}
+
+	cmd.Flags().StringVar(&teamID, "team", "", "Team ID")
+	cmd.Flags().DurationVar(&interval, "interval", 5*time.Second, "Polling interval")
+	cmd.Flags().DurationVar(&timeout, "timeout", 30*time.Minute, "Maximum watch duration")
+	return cmd
 }

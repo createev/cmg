@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"os"
 
 	"codemagic/internal/cli"
@@ -9,6 +10,7 @@ import (
 func main() {
 	root := cli.NewRootCmd()
 	if err := root.Execute(); err != nil {
-		os.Exit(1)
+		_, _ = fmt.Fprintln(os.Stderr, err)
+		os.Exit(cli.ResolveExitCode(err))
 	}
 }

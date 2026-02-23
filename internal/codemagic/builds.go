@@ -42,6 +42,15 @@ func NormalizeBuildStatus(value string) string {
 	}
 }
 
+func IsTerminalBuildStatus(value string) bool {
+	switch NormalizeBuildStatus(value) {
+	case "finished", "failed", "cancelled", "skipped":
+		return true
+	default:
+		return false
+	}
+}
+
 func (c *Client) ListBuilds(ctx context.Context, teamID string, pagination Pagination, filter BuildListFilter) ([]Build, error) {
 	if teamID == "" {
 		return nil, fmt.Errorf("team ID is required")
