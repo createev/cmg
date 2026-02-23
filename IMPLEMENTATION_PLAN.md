@@ -74,9 +74,10 @@
   - `install.ps1`
 
 ## Phase 11: MVP Acceptance
+- [x] Run local smoke checks (CLI startup, command routing, tests, exit-code behavior without credentials).
 - [ ] Run E2E checks against a real Codemagic account.
-- [ ] Verify install flow (`brew install ...`).
-- [ ] Verify required user journeys:
+- [ ] Verify install flow (`brew install ...`) against published release artifacts.
+- [ ] Verify required user journeys on real account:
   - auth
   - apps list
   - builds list/get/watch
