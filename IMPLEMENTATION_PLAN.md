@@ -1,10 +1,10 @@
 # Codemagic Monitoring CLI - Implementation Plan
 
 ## Phase 1: API Validation
-- [ ] Confirm real Codemagic endpoints for `apps`, `builds`, and `logs`.
-- [ ] Define exact request/response models for each endpoint.
-- [ ] Document auth method, scopes, and rate-limit behavior.
-- [ ] Define terminal build statuses and error semantics.
+- [x] Confirm real Codemagic endpoints for `apps`, `builds`, and `logs`.
+- [x] Define exact request/response models for each endpoint.
+- [x] Document auth method, scopes, and rate-limit behavior.
+- [x] Define terminal build statuses and error semantics.
 
 ## Phase 2: CLI Bootstrap (Go)
 - [ ] Initialize Go module and project layout:
