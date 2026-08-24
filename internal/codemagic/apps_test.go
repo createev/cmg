@@ -15,7 +15,10 @@ func TestListAppsUserPath(t *testing.T) {
 		if got := r.URL.Query().Get("page_size"); got != "50" {
 			t.Fatalf("unexpected page_size: %q", got)
 		}
-		_, _ = w.Write([]byte(`{"items":[{"id":"app1","name":"One"}]}`))
+		if got := r.URL.Query().Get("page"); got != "1" {
+			t.Fatalf("unexpected page: %q", got)
+		}
+		_, _ = w.Write([]byte(`{"data":[{"id":"app1","name":"One"}],"page_size":50,"current_page":1,"total_pages":1}`))
 	}))
 	defer srv.Close()
 
@@ -38,7 +41,7 @@ func TestListAppsTeamPath(t *testing.T) {
 		if got := r.URL.Path; got != "/api/v3/teams/team123/apps" {
 			t.Fatalf("unexpected path: %s", got)
 		}
-		_, _ = w.Write([]byte(`{"items":[{"id":"app1","name":"One"}]}`))
+		_, _ = w.Write([]byte(`{"data":[{"id":"app1","name":"One"}],"page_size":30,"current_page":1,"total_pages":1}`))
 	}))
 	defer srv.Close()
 
@@ -55,7 +58,7 @@ func TestListAppsTeamPath(t *testing.T) {
 
 func TestGetAppNotFound(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		_, _ = w.Write([]byte(`{"items":[]}`))
+		_, _ = w.Write([]byte(`{"data":[],"page_size":100,"current_page":1,"total_pages":0}`))
 	}))
 	defer srv.Close()
 

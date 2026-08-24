@@ -15,10 +15,16 @@ func TestListBuildsPathAndFilters(t *testing.T) {
 		if got := r.URL.Query().Get("app_id"); got != "app123" {
 			t.Fatalf("unexpected app_id query: %q", got)
 		}
-		if got := r.URL.Query().Get("status"); got != "cancelled" {
+		if got := r.URL.Query().Get("status"); got != "canceled" {
 			t.Fatalf("unexpected status query: %q", got)
 		}
-		_, _ = w.Write([]byte(`{"items":[{"id":"b1","app_id":"app123","workflow":{"id":"wf1"},"status":"canceled","index":1,"created_at":"2026-01-01T00:00:00Z"}]}`))
+		if got := r.URL.Query().Get("page"); got != "" {
+			t.Fatalf("build pagination must not send page, got %q", got)
+		}
+		if got := r.URL.Query().Get("page_size"); got != "20" {
+			t.Fatalf("unexpected page_size query: %q", got)
+		}
+		_, _ = w.Write([]byte(`{"data":[{"id":"b1","app_id":"app123","workflow":{"id":"wf1"},"status":"canceled","index":1,"created_at":"2026-01-01T00:00:00Z"}],"page_size":20,"cursor":null}`))
 	}))
 	defer srv.Close()
 
@@ -34,17 +40,17 @@ func TestListBuildsPathAndFilters(t *testing.T) {
 	if len(builds) != 1 {
 		t.Fatalf("expected 1 build, got %d", len(builds))
 	}
-	if builds[0].Status != "cancelled" {
-		t.Fatalf("expected normalized status 'cancelled', got %q", builds[0].Status)
+	if builds[0].Status != "canceled" {
+		t.Fatalf("expected API status 'canceled' to be preserved, got %q", builds[0].Status)
 	}
 }
 
 func TestGetBuild(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if got := r.URL.Path; got != "/api/v3/teams/team123/builds/build123" {
+		if got := r.URL.Path; got != "/api/v3/builds/build123" {
 			t.Fatalf("unexpected path: %s", got)
 		}
-		_, _ = w.Write([]byte(`{"id":"build123","app_id":"app123","workflow":{"id":"wf1"},"status":"finished","index":2,"created_at":"2026-01-01T00:00:00Z"}`))
+		_, _ = w.Write([]byte(`{"data":{"id":"build123","app_id":"app123","workflow":{"id":"wf1"},"status":"finished","index":2,"created_at":"2026-01-01T00:00:00Z"}}`))
 	}))
 	defer srv.Close()
 
@@ -53,7 +59,7 @@ func TestGetBuild(t *testing.T) {
 		t.Fatalf("NewClient() error = %v", err)
 	}
 
-	build, err := client.GetBuild(context.Background(), "team123", "build123")
+	build, err := client.GetBuild(context.Background(), "", "build123")
 	if err != nil {
 		t.Fatalf("GetBuild() error = %v", err)
 	}

@@ -126,7 +126,7 @@ guessing. Support `--dry-run` for the reconstructed request.
 - [ ] Correct status filters and terminal-state handling.
 - [ ] Validate tokens server-side.
 - [ ] Add automatic team resolution.
-- [ ] Add contract tests using current v3 paths and response envelopes.
+- [x] Add contract tests using current v3 paths and response envelopes.
 - [ ] Make JSON and stdout/stderr behavior consistent.
 
 ### 2. Add build control
@@ -136,7 +136,7 @@ guessing. Support `--dry-run` for the reconstructed request.
 - [ ] Implement `builds retry`, including `--dry-run` and optional wait.
 - [ ] Implement `builds cancel`.
 - [ ] Return affected build IDs in stable text and JSON forms.
-- [ ] Add mocked contract tests for run, retry, and cancel.
+- [x] Add mocked contract tests for run, retry, and cancel.
 
 ### 3. Verify and release
 
@@ -173,4 +173,3 @@ account:
 Build steps/actions, remote SSH/VNC access, first-class artifact commands, previews,
 tester groups, OTA, variable groups, team administration, billing, and subscriptions
 are deferred until there is a demonstrated agent-debugging need.
-

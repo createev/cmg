@@ -24,3 +24,34 @@ func TestRootIncludesCoreCommands(t *testing.T) {
 		}
 	}
 }
+
+func TestBuildsIncludesMVPControlCommandsAndFlags(t *testing.T) {
+	root := NewRootCmd()
+	builds, _, err := root.Find([]string{"builds"})
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	required := map[string][]string{
+		"run":    {"app", "workflow", "branch", "tag", "label", "wait", "interval", "timeout"},
+		"retry":  {"dry-run", "wait", "interval", "timeout"},
+		"cancel": nil,
+	}
+	for name, flags := range required {
+		var childFound bool
+		for _, child := range builds.Commands() {
+			if child.Name() != name {
+				continue
+			}
+			childFound = true
+			for _, flag := range flags {
+				if child.Flags().Lookup(flag) == nil {
+					t.Errorf("builds %s is missing --%s", name, flag)
+				}
+			}
+		}
+		if !childFound {
+			t.Errorf("missing builds subcommand: %s", name)
+		}
+	}
+}
